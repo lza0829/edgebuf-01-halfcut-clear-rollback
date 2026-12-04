@@ -142,3 +142,93 @@ th { background: #e3efe9; font-weight: 700; }
   .顶轨 { grid-template-columns: 1fr; }
   .英雄 h1 { font-size: 32px; }
 }
+
+/* ===== 半截清缓收口：缓情屏清空徽 / 水位列分列 ===== */
+.环选 {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--次);
+}
+.环选 select {
+  padding: 8px 10px;
+  border: 1px solid var(--线);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--墨);
+  font-size: 14px;
+}
+button.清缓钮 {
+  background: var(--松);
+  color: #e8f3ee;
+  border-color: var(--松);
+  font-weight: 800;
+}
+button.清缓钮:hover:not(:disabled) { background: var(--松浅); }
+.清缓分列 {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.2fr) minmax(220px, 1fr);
+  gap: 14px;
+  margin: 14px 0;
+}
+@media (max-width: 760px) { .清缓分列 { grid-template-columns: 1fr; } }
+.清徽 {
+  border-radius: 16px;
+  padding: 18px 20px;
+  border: 2px solid var(--线);
+  background: #fff;
+}
+.清徽-脏 { border-color: #b5443a; background: #fbecea; }
+.清徽-清 { border-color: var(--璃); background: #e7f4f1; }
+.清徽-空 { border-color: var(--线); background: #f4f8f6; }
+.清徽-缓 { border-color: var(--珀); background: #fbf3dd; }
+.清徽文 { font-size: 26px; font-weight: 800; font-family: Outfit, "Source Sans 3", sans-serif; }
+.清徽-脏 .清徽文 { color: #a33b2b; }
+.清徽-清 .清徽文 { color: #1f7a6f; }
+.清徽-缓 .清徽文 { color: var(--珀深); }
+.清徽注 { color: var(--次); font-size: 12px; margin-top: 6px; }
+.清徽错 { color: #a33b2b; font-weight: 700; font-size: 13px; margin-top: 8px; }
+.水位列 {
+  border-radius: 16px;
+  padding: 18px 20px;
+  border: 2px solid var(--线);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.数列题 { color: var(--次); font-size: 13px; font-weight: 700; }
+.水位值 {
+  font-size: 44px;
+  font-weight: 800;
+  font-family: Outfit, sans-serif;
+  color: var(--松);
+  line-height: 1.1;
+  margin: 4px 0;
+}
+.数列注 { color: var(--次); font-size: 12px; }
+.计数徽 { margin-top: 4px; }
+.计数徽 li.计数不一致 { border-color: #b5443a; background: #fbecea; }
+.核证条 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--线);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.核证条 .核过, .核过字 { color: #1f7a6f; }
+.核证条 .核脏, .核脏字 { color: #a33b2b; }
+.核证项 {
+  background: #eef5f1;
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: var(--墨);
+}
+.核对说明 { color: var(--次); font-size: 13px; line-height: 1.7; margin-top: 12px; }

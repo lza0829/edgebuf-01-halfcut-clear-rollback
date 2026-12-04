@@ -96,7 +96,16 @@ CREATE TABLE IF NOT EXISTS 空桩 (
 
 def 清场归零(c) -> dict:
     初始化(c)
-    for t in ("云落册", "补传轨", "溢弃账", "溢弃策", "水位钉", "入帧簿", "缓环仓", "边节点"):
+    try:
+        from app.modules import 半截清缓回滚 as 清缓回滚
+        清缓回滚.初始化(c)
+        票表 = "清缓票"
+    except Exception:
+        票表 = None
+    表们 = ("云落册", "补传轨", "溢弃账", "溢弃策", "水位钉", "入帧簿", "缓环仓", "边节点")
+    if 票表:
+        表们 = (票表,) + 表们
+    for t in 表们:
         c.execute(f"DELETE FROM {t}")
     ts = 现在()
     c.execute(
@@ -382,6 +391,7 @@ def 列表(c, 表: str) -> list[dict]:
         "溢弃账",
         "补传轨",
         "云落册",
+        "清缓票",
         "空桩",
     }
     if 表 not in 允许:

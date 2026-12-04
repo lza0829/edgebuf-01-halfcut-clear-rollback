@@ -3,6 +3,7 @@ from pydantic import BaseModel, Field
 
 from app.db import 连接
 from app.modules import 边缓栈
+from app.modules import 半截清缓回滚 as 清缓
 
 api = APIRouter()
 
@@ -27,6 +28,18 @@ class 窗体(BaseModel):
     窗号: str = ""
 
 
+class 清缓体(BaseModel):
+    环号: str = "环-节甲"
+    票键: str = ""
+    退到序: int = 0
+
+
+class 半截体(BaseModel):
+    环号: str = "环-节甲"
+    型: str = "帧清水位未退"
+    票键: str = ""
+
+
 def _run(fn, *a, **k):
     c = 连接()
     try:
@@ -38,8 +51,8 @@ def _run(fn, *a, **k):
 
 
 @api.get("/api/情览")
-def 情览():
-    return _run(边缓栈.情览)
+def 情览(环号: str = "环-节甲"):
+    return _run(清缓.情览, 环号)
 
 
 @api.post("/api/清场归零")
@@ -77,14 +90,27 @@ def 冲补一截(body: 窗体):
     return _run(边缓栈.冲补一截, body.窗号, body.环号)
 
 
+@api.post("/api/清缓")
+def 清缓提交(body: 清缓体):
+    """正常清缓同票：帧态改写 + 环计数归零 + 水位回退，同成败。"""
+    return _run(清缓.正常清缓, body.环号, body.票键, body.退到序)
+
+
 @api.post("/api/半截清缓")
-def 半截清缓(body: 窗体):
-    return _run(边缓栈.半截清缓, body.环号)
+def 半截清缓(body: 半截体):
+    """造半截清残现场（三种型），落半截证并由缓核对直接判错。"""
+    return _run(清缓.造半截清残, body.环号, body.型, body.票键)
+
+
+@api.post("/api/回滚半截票")
+def 回滚半截票(body: 清缓体):
+    """把未结半截票整票退回清缓前水位与帧态。"""
+    return _run(清缓.回滚半截票, body.环号, body.票键)
 
 
 @api.get("/api/缓核对")
-def 缓核对():
-    return _run(边缓栈.缓核对)
+def 缓核对(环号: str = "环-节甲"):
+    return _run(清缓.核对清缓, 环号)
 
 
 @api.get("/api/列表/{name}")
